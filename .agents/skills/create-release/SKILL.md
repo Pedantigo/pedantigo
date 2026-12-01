@@ -1,28 +1,30 @@
 ---
 name: create-release
-description: Creates a versioned git tag and GitHub release with proper structured release notes for the pedantigo library. Use this skill whenever the user asks to cut a release, create a new version, tag a release, publish a version, or bump the version. The skill auto-generates well-formatted changelog notes from commits since the last tag, matching the established "What's Changed" release format.
-allowed-tools: Bash, Read, Glob, Grep
+description: Creates a versioned git tag and GitHub release with structured release notes for the pedantigo library, tagging the root module and both plugin modules at one version. Use only when explicitly invoked.
+argument-hint: "[version]"
+disable-model-invocation: true
 ---
 
-# create-release command
+# create-release
 
 ## Arguments
 
-This command accepts an optional version number argument:
+This skill accepts an optional version number argument:
 
 ```
-/create-release 1.2.0
+/create-release 1.2.0       # Claude Code
+$create-release 1.2.0       # Codex
 /create-release v1.2.0
-/create-release          # omit to auto-determine version
+/create-release             # omit to auto-determine version
 ```
 
-The argument is available as `$ARGUMENTS`. Strip any leading `v` prefix when comparing versions, but always use the `v` prefix when creating tags and releases (e.g. `v1.2.0`).
+The argument is available as `$ARGUMENTS`. If `$ARGUMENTS` shows up literally because the host does not substitute it, take the version from the text the user typed after the skill name. Strip any leading `v` prefix when comparing versions, but always use the `v` prefix when creating tags and releases (e.g. `v1.2.0`).
 
 ## Purpose
 
-This command creates a properly tagged and documented GitHub release for pedantigo. It ensures release notes follow the project's established format (matching v1.1.3, v1.1.2, etc.) rather than minimal or auto-generated notes.
+This skill creates a properly tagged and documented GitHub release for pedantigo. It ensures release notes follow the project's established format (matching v1.1.3, v1.1.2, etc.) rather than minimal or auto-generated notes.
 
-The full release chain after this command runs:
+The full release chain after this skill runs:
 1. Tag + release created here → `notify-benchmarks.yml` triggers → benchmarks run → `pedantigo-docs` gets dispatched → versioned docs + `llms-full.txt` regenerated
 
 So getting the release right matters: the release notes become part of the changelog in pedantigo-docs.
@@ -48,8 +50,16 @@ Two things must both be true for every release, or it is incomplete:
   fresh `go get` of that plugin can silently resolve an outdated (possibly buggy) root module while the
   consumer believes they installed the latest version.
 
+- **The plugin install lines in the docs must name the version being released.** The pages
+  `docs/plugins/web/echo.md` and `docs/plugins/web/gin.md` each show a
+  `go get github.com/Pedantigo/pedantigo/plugins/web/pedantigo<name>/v2@v<version>` line. The docs site
+  is rebuilt from this repository's default branch after the release, so a stale version in those
+  lines is published to every reader (an earlier release left `@v2.1.0` there, a tag that does not
+  exist). Step 5a updates them in the same commit as the `go.mod` bump.
+
 If a third plugin module is ever added under `plugins/`, it joins this same list automatically — the
-loops in Step 5 below use `plugins/*/*/go.mod` and require no manual list to maintain.
+loops in Step 5 below use `plugins/*/*/go.mod` and require no manual list to maintain. Its docs page
+under `docs/plugins/web/` is covered by the same loop in Step 5a.
 
 ## Steps
 
@@ -85,7 +95,7 @@ Ask the user to confirm the version before proceeding.
 Do NOT list commits one-per-line. Read every commit since the last tag (subject + body), group them
 by what they mean to a consumer of the library, and write a short prose/bullet summary of the major
 features and bug fixes. Pure tooling/CI/chore/internal-process commits (e.g. lint config, CI workflow
-tweaks, adding this slash command) are still read but generally omitted from the summary unless they
+tweaks, adding this skill) are still read but generally omitted from the summary unless they
 affect consumers.
 
 Format:
@@ -127,9 +137,10 @@ Get confirmation before creating the tag or release.
 This step enforces the invariant above. Do not reorder, skip, or partially execute these sub-steps —
 each one depends on the previous one having actually happened.
 
-**5a. Bump both plugin modules' `go.mod` to require the new root version, and commit — before any
-tag exists.** This has to come first because a tag is a permanent, immutable pointer to a commit; if
-the `go.mod` bump happens after tagging, the mismatch is frozen into the release forever.
+**5a. Bump both plugin modules' `go.mod` to require the new root version, update the plugin install
+lines in the docs, and commit — before any tag exists.** This has to come first because a tag is a
+permanent, immutable pointer to a commit; if the `go.mod` bump happens after tagging, the mismatch is
+frozen into the release forever.
 
 ```bash
 for gomod in plugins/*/*/v2/go.mod; do
@@ -138,7 +149,15 @@ for gomod in plugins/*/*/v2/go.mod; do
   rm "$gomod.bak"
   make -C "$moddir" deps   # go mod tidy, regenerates go.sum for the bumped requirement
 done
-git add plugins/*/*/v2/go.mod plugins/*/*/v2/go.sum
+
+# Plugin install lines in the docs: go get github.com/Pedantigo/pedantigo/plugins/web/pedantigo<name>/v2@v<version>
+for page in docs/plugins/web/*.md; do
+  sed -E -i.bak "s#(github.com/Pedantigo/pedantigo/plugins/web/pedantigo[a-z]+/v2)@v[0-9]+\.[0-9]+\.[0-9]+#\1@v<version>#" "$page"
+  rm "$page.bak"
+done
+git grep -n "plugins/web/pedantigo[a-z]*/v2@" -- docs   # every line shown must end in @v<version>
+
+git add plugins/*/*/v2/go.mod plugins/*/*/v2/go.sum docs/plugins/web/*.md
 git commit -m "chore(release): bump plugin modules to require pedantigo v<version>"
 ```
 

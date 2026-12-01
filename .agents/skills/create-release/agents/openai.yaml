@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create Release"
+  short_description: "Tag and publish a pedantigo release for all three Go modules"
+policy:
+  allow_implicit_invocation: false
