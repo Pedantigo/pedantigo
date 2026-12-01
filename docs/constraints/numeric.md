@@ -256,7 +256,7 @@ package main
 
 import (
     "fmt"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type ECommerceProduct struct {

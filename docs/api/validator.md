@@ -27,7 +27,7 @@ The Validator API creates reusable validator instances with custom configuration
 ### Default Options
 
 ```go
-import "github.com/SmrutAI/pedantigo/v2/validator"
+import "github.com/Pedantigo/pedantigo/v2/validator"
 
 type User struct {
     Email string `validate:"required,email"`
@@ -45,7 +45,7 @@ Default options:
 ### Custom Options
 
 ```go
-import "github.com/SmrutAI/pedantigo/v2/validator"
+import "github.com/Pedantigo/pedantigo/v2/validator"
 
 // Create with custom options
 userValidator := validator.New[User](validator.Options{
@@ -450,7 +450,7 @@ package main
 
 import (
     "fmt"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type User struct {

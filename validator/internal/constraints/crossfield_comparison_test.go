@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	. "github.com/SmrutAI/pedantigo/v2/validator"
+	. "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 // TestCrossFieldComparison tests all cross-field comparison constraints.

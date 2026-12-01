@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	. "github.com/SmrutAI/pedantigo/v2/validator"
+	. "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 // coverage_final_test.go - Final coverage improvement tests

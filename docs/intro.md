@@ -22,7 +22,7 @@ Pedantigo brings Pydantic's elegant validation patterns to Go with a reflection-
 
 ## Why Pedantigo?
 
-Pedantigo was built while developing [smrut.ai](https://smrut.ai), where reliable JSON validation is critical for AI agent interactions.
+Pedantigo was built while developing [smritea.ai](https://smritea.ai), where reliable JSON validation is critical for AI agent interactions.
 
 When building Go applications that consume JSON from external sources (APIs, AI agents, user input), you need validation that's:
 
@@ -38,7 +38,7 @@ package main
 
 import (
     "fmt"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type User struct {

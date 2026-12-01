@@ -11,7 +11,7 @@ import (
 
 	"github.com/invopop/jsonschema"
 
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/constraints"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/constraints"
 )
 
 // Format constraint name constants.

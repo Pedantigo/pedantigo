@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/tags"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/tags"
 )
 
 // FieldMetadata holds pre-parsed serialization metadata for a field.

@@ -8,8 +8,8 @@ import (
 
 	"github.com/invopop/jsonschema"
 
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/constraints"
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/tags"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/constraints"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/tags"
 )
 
 // Unmarshal unmarshals JSON data into a validated struct of type T.

@@ -6,8 +6,8 @@ import (
 
 	"github.com/invopop/jsonschema"
 
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/schemagen"
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/tags"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/schemagen"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/tags"
 )
 
 // parseTagFunc creates a closure that parses tags using the validator's configured tag name.

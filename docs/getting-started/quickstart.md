@@ -12,7 +12,7 @@ Get started with Pedantigo in minutes. This guide shows you the essential patter
 ## Step 1: Install Pedantigo
 
 ```bash
-go get github.com/SmrutAI/pedantigo/v2/validator
+go get github.com/Pedantigo/pedantigo/v2/validator
 ```
 
 ## Step 2: Define Your Struct
@@ -22,7 +22,7 @@ Add `validate` struct tags to define validation rules:
 ```go
 package main
 
-import "github.com/SmrutAI/pedantigo/v2/validator"
+import "github.com/Pedantigo/pedantigo/v2/validator"
 
 type User struct {
     Email    string `json:"email" validate:"required,email"`
@@ -90,7 +90,7 @@ Pedantigo provides two APIs: a Simple API for most use cases, and a Validator AP
 ```go
 package main
 
-import "github.com/SmrutAI/pedantigo/v2/validator"
+import "github.com/Pedantigo/pedantigo/v2/validator"
 
 func main() {
     // Global functions with automatic caching - no setup needed
@@ -117,7 +117,7 @@ func main() {
 ```go
 package main
 
-import "github.com/SmrutAI/pedantigo/v2/validator"
+import "github.com/Pedantigo/pedantigo/v2/validator"
 
 func main() {
     // Explicit validator for custom options
@@ -199,7 +199,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type User struct {

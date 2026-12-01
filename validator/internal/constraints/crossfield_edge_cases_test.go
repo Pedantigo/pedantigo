@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	. "github.com/SmrutAI/pedantigo/v2/validator"
+	. "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 // runPanicTest runs a test function and checks for expected panic.

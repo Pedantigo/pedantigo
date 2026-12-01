@@ -114,7 +114,7 @@ This document describes the GitHub Actions workflows across the Pedantigo ecosys
 │  ┌─────────────────────────────────────────────────────────────────────┐   │
 │  │ Step 1: Trigger benchmark run                                       │   │
 │  │   - Uses: peter-evans/repository-dispatch@v3                        │   │
-│  │   - Target: SmrutAI/pedantigo-benchmarks                            │   │
+│  │   - Target: Pedantigo/pedantigo-benchmarks                            │   │
 │  │   - Event: "pedantigo-updated"                                      │   │
 │  │   - Payload: {"version": "<tag_name>"} (on release only)            │   │
 │  └─────────────────────────────────────────────────────────────────────┘   │
@@ -150,7 +150,7 @@ This document describes the GitHub Actions workflows across the Pedantigo ecosys
 │  ┌─────────────────────────────────────────────────────────────────────┐   │
 │  │ Step 1: Trigger benchmark for PR                                    │   │
 │  │   - Uses: peter-evans/repository-dispatch@v3                        │   │
-│  │   - Target: SmrutAI/pedantigo-benchmarks                            │   │
+│  │   - Target: Pedantigo/pedantigo-benchmarks                            │   │
 │  │   - Event: "pedantigo-pr"                                           │   │
 │  │   - Payload: {pr_number, branch, sha}                               │   │
 │  └─────────────────────────────────────────────────────────────────────┘   │
@@ -528,7 +528,7 @@ The changelog at https://pedantigo.dev/docs/changelog is auto-generated from Git
 ### Script Details
 
 The `generate-changelog.sh` script:
-- Fetches all releases from `SmrutAI/pedantigo` using `gh release list`
+- Fetches all releases from `Pedantigo/pedantigo` using `gh release list`
 - For each release, gets the body using `gh release view`
 - Inserts new releases after the first `---` marker in `changelog.md`
 - Skips releases that already exist in the file (matched by `## vX.Y.Z`)

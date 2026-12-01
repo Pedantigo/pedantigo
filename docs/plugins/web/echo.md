@@ -13,13 +13,13 @@ invoked for those methods.
 ## Install
 
 ```bash
-go get github.com/SmrutAI/pedantigo/plugins/web/pedantigoecho/v2@v2.1.0
+go get github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2@v2.1.0
 ```
 
 ## Setup
 
 ```go
-import "github.com/SmrutAI/pedantigo/plugins/web/pedantigoecho/v2"
+import "github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2"
 
 e := echo.New()
 e.Binder = pedantigoecho.NewBinder()

@@ -32,9 +32,9 @@ So getting the release right matters: the release notes become part of the chang
 This repository contains **three separate Go modules**, and every release MUST cover all three, at
 the exact same version number, every time — there is no such thing as a partial release:
 
-1. **Root module** — `github.com/SmrutAI/pedantigo/v2` (repo root, tag: `v<version>`)
-2. **Echo plugin** — `github.com/SmrutAI/pedantigo/plugins/web/pedantigoecho/v2` (directory: `plugins/web/pedantigoecho/v2/`, tag: `plugins/web/pedantigoecho/v<version>`)
-3. **Gin plugin** — `github.com/SmrutAI/pedantigo/plugins/web/pedantigogin/v2` (directory: `plugins/web/pedantigogin/v2/`, tag: `plugins/web/pedantigogin/v<version>`)
+1. **Root module** — `github.com/Pedantigo/pedantigo/v2` (repo root, tag: `v<version>`)
+2. **Echo plugin** — `github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2` (directory: `plugins/web/pedantigoecho/v2/`, tag: `plugins/web/pedantigoecho/v<version>`)
+3. **Gin plugin** — `github.com/Pedantigo/pedantigo/plugins/web/pedantigogin/v2` (directory: `plugins/web/pedantigogin/v2/`, tag: `plugins/web/pedantigogin/v<version>`)
 
 Two things must both be true for every release, or it is incomplete:
 
@@ -96,7 +96,7 @@ Format:
 * <summary of a bug fix> by @<author>
 * ...
 
-**Full Changelog**: https://github.com/SmrutAI/pedantigo/compare/<last-tag>...<new-tag>
+**Full Changelog**: https://github.com/Pedantigo/pedantigo/compare/<last-tag>...<new-tag>
 ```
 
 To read the commits to summarize:
@@ -108,7 +108,7 @@ Map GitHub usernames from git author names (for this repo: Tushar Dwivedi → @t
 
 If a summarized change has an associated PR, link to the PR:
 ```
-* Added `SchemaLLM` for LLM-friendly JSON schema generation by @tushar2708 in https://github.com/SmrutAI/pedantigo/pull/14
+* Added `SchemaLLM` for LLM-friendly JSON schema generation by @tushar2708 in https://github.com/Pedantigo/pedantigo/pull/14
 ```
 
 The `**Full Changelog**` compare link still covers the complete commit range, so no commit is lost —
@@ -134,7 +134,7 @@ the `go.mod` bump happens after tagging, the mismatch is frozen into the release
 ```bash
 for gomod in plugins/*/*/v2/go.mod; do
   moddir=$(dirname "$gomod")
-  sed -i.bak "s#github.com/SmrutAI/pedantigo/v2 v[0-9.]*#github.com/SmrutAI/pedantigo/v2 v<version>#" "$gomod"
+  sed -i.bak "s#github.com/Pedantigo/pedantigo/v2 v[0-9.]*#github.com/Pedantigo/pedantigo/v2 v<version>#" "$gomod"
   rm "$gomod.bak"
   make -C "$moddir" deps   # go mod tidy, regenerates go.sum for the bumped requirement
 done

@@ -8,8 +8,8 @@ import TabItem from '@theme/TabItem';
 # Performance Optimization
 
 How Pedantigo achieves its speed, and how to get the most out of it. Every number on this page comes from a real
-benchmark run in the companion [pedantigo-benchmarks](https://github.com/SmrutAI/pedantigo-benchmarks) repository —
-see the full [Benchmark Results](https://github.com/SmrutAI/pedantigo-benchmarks/blob/main/BENCHMARK.md) for the
+benchmark run in the companion [pedantigo-benchmarks](https://github.com/Pedantigo/pedantigo-benchmarks) repository —
+see the full [Benchmark Results](https://github.com/Pedantigo/pedantigo-benchmarks/blob/main/BENCHMARK.md) for the
 complete cross-library comparison and raw data behind every figure here.
 
 ## How Is Pedantigo So Fast?
@@ -79,7 +79,7 @@ type is this, and where's its cache"* dispatch step, not the field read itself.
 
 Playground consistently does *fewer* allocations yet is still slower — consistent with the cost being per-call
 lookup and pointer-chasing overhead, not allocation count. See the [full benchmark
-report](https://github.com/SmrutAI/pedantigo-benchmarks/blob/main/BENCHMARK.md) for every library and category,
+report](https://github.com/Pedantigo/pedantigo-benchmarks/blob/main/BENCHMARK.md) for every library and category,
 including `Unmarshal` (single-call decode+validate), where Pedantigo is also fastest against its two closest peers
 (godasse, godantic).
 
@@ -256,7 +256,7 @@ go tool pprof cpu.prof
 
 ## Further Reading
 
-- [Full benchmark results](https://github.com/SmrutAI/pedantigo-benchmarks/blob/main/BENCHMARK.md) — every
+- [Full benchmark results](https://github.com/Pedantigo/pedantigo-benchmarks/blob/main/BENCHMARK.md) — every
   library, every category, raw numbers.
 - [Simple API reference](../api/simple-api.md)
 - [Validator API reference](../api/validator.md)

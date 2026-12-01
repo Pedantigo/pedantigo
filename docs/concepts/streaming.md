@@ -162,7 +162,7 @@ import (
     "io"
 
     openai "github.com/sashabaranov/go-openai"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type ChatCompletion struct {
@@ -231,7 +231,7 @@ import (
     "fmt"
 
     "github.com/anthropics/anthropic-sdk-go"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type ContentBlock struct {

@@ -16,7 +16,7 @@ package main
 import (
     "fmt"
     "encoding/json"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type User struct {
@@ -555,7 +555,7 @@ package main
 
 import (
     "fmt"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type CreateUserRequest struct {

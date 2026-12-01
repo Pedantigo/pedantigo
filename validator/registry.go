@@ -9,8 +9,8 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/constraints"
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/tags"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/constraints"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/tags"
 )
 
 // ValidationFunc is the signature for custom field-level validation functions.

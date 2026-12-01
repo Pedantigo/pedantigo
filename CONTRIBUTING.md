@@ -4,7 +4,7 @@
 
 ```bash
 # Clone
-git clone git@github.com:SmrutAI/pedantigo.git
+git clone git@github.com:Pedantigo/pedantigo.git
 cd pedantigo
 
 # Install dependencies

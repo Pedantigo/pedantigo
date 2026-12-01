@@ -17,7 +17,7 @@ import (
     "errors"
     "fmt"
 
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type User struct {
@@ -99,7 +99,7 @@ import (
     "errors"
     "fmt"
 
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type Product struct {
@@ -203,7 +203,7 @@ import (
     "fmt"
     "time"
 
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type Config struct {
@@ -309,7 +309,7 @@ import (
     "fmt"
     "time"
 
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type BlogPost struct {
@@ -415,7 +415,7 @@ import (
     "errors"
     "fmt"
 
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type Address struct {
@@ -549,7 +549,7 @@ import (
     "errors"
     "fmt"
 
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type Payment struct {

@@ -11,7 +11,7 @@ sidebar_position: 1
 ## Install
 
 ```bash
-go get github.com/SmrutAI/pedantigo/v2/validator
+go get github.com/Pedantigo/pedantigo/v2/validator
 ```
 
 ## Verify Installation
@@ -23,7 +23,7 @@ package main
 
 import (
     "fmt"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type User struct {

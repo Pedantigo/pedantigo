@@ -92,7 +92,7 @@ package main
 import (
     "errors"
     "strings"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 func init() {
@@ -154,7 +154,7 @@ Once registered, use custom validators in the `validate` struct tag:
 ```go
 package main
 
-import "github.com/SmrutAI/pedantigo/v2/validator"
+import "github.com/Pedantigo/pedantigo/v2/validator"
 
 type User struct {
     Email      string `json:"email" validate:"required,email"`
@@ -641,7 +641,7 @@ import (
     "regexp"
     "strconv"
     "strings"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 // Custom field validators

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/constraints"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/constraints"
 )
 
 // validateContext holds reusable buffers for a single Validate() call.

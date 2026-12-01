@@ -271,7 +271,7 @@ package main
 import (
     "errors"
     "fmt"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 // Define payment method variants

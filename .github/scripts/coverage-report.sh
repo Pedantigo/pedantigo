@@ -36,7 +36,7 @@ calc_package_stats() {
         # Get package from file path
         n = split(file, parts, "/")
         if (n >= 2) {
-            # Find github.com/SmrutAI/pedantigo in path
+            # Find github.com/Pedantigo/pedantigo in path
             for (i = 1; i <= n-1; i++) {
                 if (parts[i] == "github.com" || parts[i] == "pedantigo") {
                     pkg = ""

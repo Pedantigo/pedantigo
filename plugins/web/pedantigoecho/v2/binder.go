@@ -2,7 +2,7 @@
 //
 // Usage:
 //
-//	import "github.com/SmrutAI/pedantigo/plugins/web/pedantigoecho/v2"
+//	import "github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2"
 //
 //	e := echo.New()
 //	e.Binder = pedantigoecho.NewBinder()
@@ -14,7 +14,7 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	"github.com/SmrutAI/pedantigo/v2/validator"
+	"github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 // PedantigoBinder replaces Echo's DefaultBinder. For POST/PUT/PATCH requests,

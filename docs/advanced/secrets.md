@@ -140,7 +140,7 @@ package main
 import (
     "fmt"
     "log"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type AppConfig struct {
@@ -262,7 +262,7 @@ import (
     "crypto/cipher"
     "encoding/base64"
     "fmt"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type SecurityConfig struct {
@@ -335,7 +335,7 @@ import (
     "fmt"
     "log"
     "net/http"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type ServerConfig struct {

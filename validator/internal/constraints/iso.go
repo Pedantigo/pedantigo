@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/isocodes"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/isocodes"
 )
 
 // ISO code constraint name constants.

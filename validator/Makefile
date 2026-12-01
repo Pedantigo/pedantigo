@@ -87,7 +87,7 @@ vet: ## Run go vet
 fmt: ## Format code with goimports + gofmt
 	@echo "Formatting code..."
 	@which goimports > /dev/null || (echo "goimports not installed. Install with: go install golang.org/x/tools/cmd/goimports@latest" && exit 1)
-	goimports -w -local github.com/SmrutAI/pedantigo .
+	goimports -w -local github.com/Pedantigo/pedantigo .
 	gofmt -s -w .
 
 # Pinned to match the exact version CI installs (see .github/workflows/ci.yml) —

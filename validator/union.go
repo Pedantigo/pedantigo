@@ -9,8 +9,8 @@ import (
 
 	"github.com/invopop/jsonschema"
 
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/constraints"
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/schemagen"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/constraints"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/schemagen"
 )
 
 // UnionVariant represents a variant type in a discriminated union.

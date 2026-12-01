@@ -1,6 +1,6 @@
 package validator
 
-import "github.com/SmrutAI/pedantigo/v2/validator/internal/deserialize"
+import "github.com/Pedantigo/pedantigo/v2/validator/internal/deserialize"
 
 // WalkerDecoder is implemented by a type that decodes itself from an
 // already-decoded JSON value during Unmarshal, while pedantigo still enforces

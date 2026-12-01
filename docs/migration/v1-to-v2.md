@@ -8,14 +8,14 @@ description: What changed in Pedantigo v2 and how to upgrade
 
 Two things change when you move from v1 to v2:
 
-1. **Import path and package name.** v1's `github.com/SmrutAI/pedantigo` (package `pedantigo`) becomes `github.com/SmrutAI/pedantigo/v2/validator` (package `validator`).
+1. **Import path and package name.** v1's `github.com/Pedantigo/pedantigo` (package `pedantigo`) becomes `github.com/Pedantigo/pedantigo/v2/validator` (package `validator`).
 2. **Default struct tag.** v1's implicit default tag `pedantigo` becomes `validate`.
 
 Everything else — constraint syntax, the Simple API, the Core API — is unchanged.
 
 ## What you need to do
 
-1. Update your import: `github.com/SmrutAI/pedantigo` → `github.com/SmrutAI/pedantigo/v2/validator`.
+1. Update your import: `github.com/Pedantigo/pedantigo` → `github.com/Pedantigo/pedantigo/v2/validator`.
 2. Update your package qualifier in code: `pedantigo.` → `validator.` (find-and-replace across your codebase; watch for the `pedantigo` struct tag name literal, which is unrelated and must NOT be renamed).
 3. Handle the tag rename — pick Option A or Option B below.
 4. (Optional) Adopt new v2-only capabilities — `UnmarshalInto`/`Register` for framework integrations, or the Echo Binder plugin — see [New in v2](#new-in-v2).
@@ -30,19 +30,19 @@ Per [Go's module versioning rules](https://go.dev/ref/mod), a v2+ release requir
 
 ```go
 // v1
-import "github.com/SmrutAI/pedantigo"
+import "github.com/Pedantigo/pedantigo"
 
 // v2
-import "github.com/SmrutAI/pedantigo/v2/validator"
+import "github.com/Pedantigo/pedantigo/v2/validator"
 ```
 
 ```bash
-go get github.com/SmrutAI/pedantigo/v2/validator
+go get github.com/Pedantigo/pedantigo/v2/validator
 ```
 
 **New projects must start with v2.** v1 (`v1.1.4` and earlier) remains available and frozen at its last tag purely for existing users already depending on it — no further v1.x.x patches or features are planned, and all new feature development happens in v2 only. There is no forced upgrade timeline for existing v1 users; move to v2 when ready.
 
-All of v2's code lives in the `validator` sub-package (`github.com/SmrutAI/pedantigo/v2/validator`, package qualifier `validator`) — never at the bare `github.com/SmrutAI/pedantigo/v2` path. This keeps the core validation library free of any framework dependency; optional framework integrations (like the [Echo Binder](../plugins/web/echo)) live in their own separately-versioned modules under `plugins/`.
+All of v2's code lives in the `validator` sub-package (`github.com/Pedantigo/pedantigo/v2/validator`, package qualifier `validator`) — never at the bare `github.com/Pedantigo/pedantigo/v2` path. This keeps the core validation library free of any framework dependency; optional framework integrations (like the [Echo Binder](../plugins/web/echo)) live in their own separately-versioned modules under `plugins/`.
 
 ---
 
@@ -114,4 +114,4 @@ var _ = validator.Register(validator.New[MyRequest]())
 
 ### Echo Binder plugin
 
-A plugin at `github.com/SmrutAI/pedantigo/plugins/web/pedantigoecho/v2` replaces Echo's `DefaultBinder` with one that calls `validator.UnmarshalInto` on POST/PUT/PATCH bodies, so `c.Bind()` validates automatically. See [Echo Binder Plugin](../plugins/web/echo) for full details.
+A plugin at `github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2` replaces Echo's `DefaultBinder` with one that calls `validator.UnmarshalInto` on POST/PUT/PATCH bodies, so `c.Bind()` validates automatically. See [Echo Binder Plugin](../plugins/web/echo) for full details.

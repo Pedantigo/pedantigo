@@ -119,7 +119,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/SmrutAI/pedantigo
+        - github.com/Pedantigo/pedantigo
   exclusions:
     paths:
       - vendor

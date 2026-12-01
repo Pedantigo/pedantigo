@@ -683,7 +683,7 @@ import (
 	"errors"
 	"log"
 
-	"github.com/SmrutAI/pedantigo/v2/validator"
+	"github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type CreateUserRequest struct {

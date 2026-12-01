@@ -1,8 +1,8 @@
 # Pedantigo
 
-[![CI](https://github.com/SmrutAI/pedantigo/actions/workflows/ci.yml/badge.svg)](https://github.com/SmrutAI/pedantigo/actions/workflows/ci.yml)
-[![Lint](https://github.com/SmrutAI/pedantigo/actions/workflows/lint.yml/badge.svg)](https://github.com/SmrutAI/pedantigo/actions/workflows/lint.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/tushar2708/67408111d1830ed523e2661d9ee2a442/raw/pedantigo-coverage.json)](https://github.com/SmrutAI/pedantigo)
+[![CI](https://github.com/Pedantigo/pedantigo/actions/workflows/ci.yml/badge.svg)](https://github.com/Pedantigo/pedantigo/actions/workflows/ci.yml)
+[![Lint](https://github.com/Pedantigo/pedantigo/actions/workflows/lint.yml/badge.svg)](https://github.com/Pedantigo/pedantigo/actions/workflows/lint.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/tushar2708/67408111d1830ed523e2661d9ee2a442/raw/pedantigo-coverage.json)](https://github.com/Pedantigo/pedantigo)
 
 Type-safe JSON validation and schema generation for Go.
 
@@ -14,7 +14,7 @@ Type-safe JSON validation and schema generation for Go.
 ## Installation
 
 ```bash
-go get github.com/SmrutAI/pedantigo/v2/validator
+go get github.com/Pedantigo/pedantigo/v2/validator
 ```
 
 Requires Go 1.21+ ([nuances](contrib-docs/nuances/go_version_behavior.md))
@@ -50,7 +50,7 @@ step, so validation runs automatically instead of requiring manual
 directly; Gin installs into both its JSON codec and validation hooks.
 
 ```go
-import "github.com/SmrutAI/pedantigo/plugins/web/pedantigoecho/v2"
+import "github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2"
 
 e := echo.New()
 e.Binder = pedantigoecho.NewBinder()
@@ -85,7 +85,7 @@ e.Binder = pedantigoecho.NewBinder()
 - [Constraint Reference](https://pedantigo.dev/docs/concepts/constraints) - All 100+ validation rules
 - [Streaming Validation](https://pedantigo.dev/docs/concepts/streaming) - Handle LLM streaming responses
 - [API Reference](https://pedantigo.dev/docs/api/simple-api) - Complete API documentation
-- [Benchmarks](https://github.com/smrutAI/pedantigo-benchmarks) - Performance comparisons with other validation libraries
+- [Benchmarks](https://github.com/Pedantigo/pedantigo-benchmarks) - Performance comparisons with other validation libraries
 
 ## Use Cases
 

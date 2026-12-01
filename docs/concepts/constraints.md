@@ -249,7 +249,7 @@ package main
 
 import (
     "log"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type UserProfile struct {

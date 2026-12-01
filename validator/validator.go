@@ -12,10 +12,10 @@ import (
 
 	"github.com/invopop/jsonschema"
 
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/constraints"
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/deserialize"
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/serialize"
-	"github.com/SmrutAI/pedantigo/v2/validator/internal/tags"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/constraints"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/deserialize"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/serialize"
+	"github.com/Pedantigo/pedantigo/v2/validator/internal/tags"
 )
 
 // validatableType is the reflect.Type of the Validatable interface, used at build time

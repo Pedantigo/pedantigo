@@ -16,7 +16,7 @@ import (
 	"github.com/gin-gonic/gin/binding"
 	codecjson "github.com/gin-gonic/gin/codec/json"
 
-	"github.com/SmrutAI/pedantigo/v2/validator"
+	"github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 const defaultTagName = "binding"

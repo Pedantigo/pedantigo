@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/SmrutAI/pedantigo/v2/validator"
+	"github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 // TestPostcodeISO3166Alpha2Alias tests the postcode_iso3166_alpha2 alias.

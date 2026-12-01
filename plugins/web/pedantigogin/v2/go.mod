@@ -1,9 +1,9 @@
-module github.com/SmrutAI/pedantigo/plugins/web/pedantigogin/v2
+module github.com/Pedantigo/pedantigo/plugins/web/pedantigogin/v2
 
 go 1.25.0
 
 require (
-	github.com/SmrutAI/pedantigo/v2 v2.1.4
+	github.com/Pedantigo/pedantigo/v2 v2.1.4
 	github.com/gin-gonic/gin v1.12.0
 	github.com/stretchr/testify v1.11.1
 )
@@ -48,4 +48,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/SmrutAI/pedantigo/v2 => ../../../../
+replace github.com/Pedantigo/pedantigo/v2 => ../../../../

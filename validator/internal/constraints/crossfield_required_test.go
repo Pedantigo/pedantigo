@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/SmrutAI/pedantigo/v2/validator"
+	"github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 // checkValidationErrorWithField verifies validation errors and optionally checks the first error's field.

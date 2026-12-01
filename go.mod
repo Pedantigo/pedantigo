@@ -1,4 +1,4 @@
-module github.com/SmrutAI/pedantigo/v2
+module github.com/Pedantigo/pedantigo/v2
 
 go 1.21
 

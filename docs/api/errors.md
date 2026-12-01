@@ -177,7 +177,7 @@ Use the `errors.As()` function for cleaner error handling:
 ```go
 import (
     "errors"
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 user, err := validator.Unmarshal[User](jsonData)
@@ -288,7 +288,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type Address struct {

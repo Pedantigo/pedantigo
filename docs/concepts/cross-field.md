@@ -509,7 +509,7 @@ import (
     "fmt"
     "time"
 
-    "github.com/SmrutAI/pedantigo/v2/validator"
+    "github.com/Pedantigo/pedantigo/v2/validator"
 )
 
 type EventRegistration struct {
