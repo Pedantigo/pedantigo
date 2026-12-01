@@ -6,6 +6,14 @@ on:
   pull_request:
     branches: [main]
 
+# Explicit token permissions, independent of the repo/org default (which is
+# read-only under the Pedantigo org). Declaring this block sets every scope not
+# listed to `none`, so each one the job needs is spelled out:
+permissions:
+  contents: read        # actions/checkout
+  checks: write         # EnricoMi/publish-unit-test-result-action creates the "Test Results" check runs
+  pull-requests: write  # marocchino/sticky-pull-request-comment (PR comments; no-op on push)
+
 jobs:
   test:
     runs-on: ubuntu-latest
