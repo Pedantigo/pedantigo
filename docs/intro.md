@@ -6,6 +6,8 @@ description: Type-safe JSON validation for Go, inspired by Pydantic.
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import AskAiRow from '@site/src/components/AskAiRow';
+import SkillInstall from '@site/src/components/SkillInstall';
 
 # Welcome to Pedantigo
 
@@ -20,6 +22,14 @@ This is v2 documentation. The default struct tag changed from `pedantigo` to `va
 Pedantigo brings Pydantic's elegant validation patterns to Go with a reflection-based design that feels natural in the Go ecosystem.
 
 <p style={{fontSize: '1.25rem'}}>[Check out how pedantigo is so fast, and how to make the best out of it](./advanced/performance)</p>
+
+## Use Pedantigo with AI
+
+<AskAiRow />
+
+<SkillInstall />
+
+See [Use Pedantigo with AI](./use-with-ai) for ready-made prompts that find where Pedantigo fits in your project or review how you already use it.
 
 ## Why Pedantigo?
 
