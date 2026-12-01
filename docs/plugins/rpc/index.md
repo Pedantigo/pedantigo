@@ -1,5 +1,6 @@
 ---
 sidebar_position: 1
+description: RPC plugins are planned, for non-HTTP integrations such as gRPC, built the same way as the Echo Binder.
 ---
 
 # RPC Plugins

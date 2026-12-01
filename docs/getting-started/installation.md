@@ -1,5 +1,6 @@
 ---
 sidebar_position: 1
+description: Install Pedantigo with go get. It requires Go 1.21 or later.
 ---
 
 # Installation

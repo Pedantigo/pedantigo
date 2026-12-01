@@ -1,5 +1,6 @@
 ---
 sidebar_position: 1
+description: Replaces Echo's DefaultBinder so c.Bind() on POST, PUT and PATCH validates the request body with Pedantigo.
 ---
 
 # Echo Binder Plugin
@@ -13,7 +14,7 @@ invoked for those methods.
 ## Install
 
 ```bash
-go get github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2@v2.1.0
+go get github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2@v2.1.5
 ```
 
 ## Setup

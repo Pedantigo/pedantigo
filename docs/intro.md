@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 slug: /
+description: Type-safe JSON validation for Go, inspired by Pydantic.
 ---
 
 import Tabs from '@theme/Tabs';

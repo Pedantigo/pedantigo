@@ -1,5 +1,6 @@
 ---
 sidebar_position: 1
+description: LLM plugins are planned. Pedantigo core already provides Schema, SchemaJSON and SchemaLLM for LLM tool-use schema generation.
 ---
 
 # LLM Plugins

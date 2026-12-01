@@ -1,5 +1,6 @@
 ---
 sidebar_position: 1
+description: Framework integrations live in plugins, each its own Go module, so a plugin never adds a dependency to projects that only need core validation.
 ---
 
 # Plugins

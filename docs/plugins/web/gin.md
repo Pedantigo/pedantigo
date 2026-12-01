@@ -1,5 +1,6 @@
 ---
 sidebar_position: 2
+description: Installs Pedantigo into Gin's JSON codec and its struct validator, the two request-binding hooks.
 ---
 
 # Gin Request Plugin
@@ -15,7 +16,7 @@ one hook would leave part of Gin's binding pipeline outside Pedantigo.
 ## Install
 
 ```bash
-go get github.com/Pedantigo/pedantigo/plugins/web/pedantigogin/v2@v2.1.0
+go get github.com/Pedantigo/pedantigo/plugins/web/pedantigogin/v2@v2.1.5
 ```
 
 ## Setup

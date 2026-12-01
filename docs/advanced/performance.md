@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+description: How Pedantigo achieves its speed, and how to get the most out of it.
 ---
 
 import Tabs from '@theme/Tabs';
