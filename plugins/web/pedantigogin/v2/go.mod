@@ -3,7 +3,7 @@ module github.com/Pedantigo/pedantigo/plugins/web/pedantigogin/v2
 go 1.25.0
 
 require (
-	github.com/Pedantigo/pedantigo/v2 v2.1.4
+	github.com/Pedantigo/pedantigo/v2 v2.1.5
 	github.com/gin-gonic/gin v1.12.0
 	github.com/stretchr/testify v1.11.1
 )
