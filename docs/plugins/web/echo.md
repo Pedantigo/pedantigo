@@ -14,7 +14,7 @@ invoked for those methods.
 ## Install
 
 ```bash
-go get github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2@v2.1.5
+go get github.com/Pedantigo/pedantigo/plugins/web/pedantigoecho/v2@v2.1.6
 ```
 
 ## Setup
