@@ -66,7 +66,7 @@ under `docs/plugins/web/` is covered by the same loop in Step 5a.
 ### 1. Discover current state
 
 ```bash
-git describe --tags --abbrev=0          # last tag (e.g. v1.1.3)
+git describe --tags --abbrev=0 --match 'v[0-9]*'   # last root tag (e.g. v1.1.3); --match skips the nested plugin tags
 git log <last-tag>..HEAD --oneline      # commits to include in release
 gh release view <last-tag>              # see format of the previous release notes
 git tag -l 'plugins/*'                  # existing nested plugin-module tags — check for gaps
@@ -172,13 +172,19 @@ git push origin v<version>
 **5c. Tag both plugin modules, at that same commit**, using each module's own path-prefixed tag.
 This is mandatory, not optional — skipping it silently breaks installation for that plugin, exactly
 as happened with `plugins/web/echo` in `v2.0.0`/`v2.0.1`. The loop below covers every nested module
-under `plugins/`, so this never needs to be updated by hand when a new plugin is added:
+under `plugins/`, so this never needs to be updated by hand when a new plugin is added.
+
+Each plugin gets its own annotated tag object that points at the same commit as the root tag
+(`v<version>^{commit}` is the commit the root tag points to). Do not write
+`git tag <plugin-tag> v<version>`: naming the annotated root tag as the target makes the plugin tag a
+second name for the root tag object, and `git describe` then warns that the plugin tag is
+"externally known as" `v<version>`.
 
 ```bash
 for gomod in plugins/*/*/v2/go.mod; do
   moddir=$(dirname "$gomod")
   tagprefix="${moddir%/v2}"
-  git tag "$tagprefix/v<version>" "v<version>"
+  git tag -a "$tagprefix/v<version>" -m "Release $tagprefix/v<version>" "v<version>^{commit}"
   git push origin "$tagprefix/v<version>"
 done
 ```
