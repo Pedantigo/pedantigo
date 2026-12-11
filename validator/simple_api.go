@@ -3,6 +3,7 @@ package validator
 import (
 	"context"
 	"errors"
+	"fmt"
 	"reflect"
 	"strings"
 
@@ -199,6 +200,11 @@ func Var(value any, tag string) error {
 
 	if len(constraintsMap) == 0 {
 		return nil
+	}
+
+	// A constraint whose value cannot be built would be dropped, leaving the value unchecked.
+	if err := constraints.ValidateTagValues(constraintsMap); err != nil {
+		return fmt.Errorf("invalid constraint tag %q: %w", tag, err)
 	}
 
 	// Check if "required" is in the constraints

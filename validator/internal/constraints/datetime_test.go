@@ -119,38 +119,38 @@ func TestDatetimeConstraint(t *testing.T) {
 // TestBuildDatetimeConstraint tests buildDatetimeConstraint builder function.
 func TestBuildDatetimeConstraint(t *testing.T) {
 	tests := []struct {
-		name      string
-		layout    string
-		wantOk    bool
-		testValue string
-		wantErr   bool
+		name         string
+		layout       string
+		wantBuildErr bool
+		testValue    string
+		wantErr      bool
 	}{
 		// Valid layouts
-		{name: "valid YYYY-MM-DD layout", layout: "2006-01-02", wantOk: true, testValue: "2024-12-21", wantErr: false},
-		{name: "valid RFC3339 layout", layout: "2006-01-02T15:04:05Z07:00", wantOk: true, testValue: "2024-12-21T10:30:00Z", wantErr: false},
-		{name: "valid time layout", layout: "15:04:05", wantOk: true, testValue: "14:30:45", wantErr: false},
-		{name: "valid custom layout", layout: "Jan 2, 2006", wantOk: true, testValue: "Dec 21, 2024", wantErr: false},
+		{name: "valid YYYY-MM-DD layout", layout: "2006-01-02", wantBuildErr: false, testValue: "2024-12-21", wantErr: false},
+		{name: "valid RFC3339 layout", layout: "2006-01-02T15:04:05Z07:00", wantBuildErr: false, testValue: "2024-12-21T10:30:00Z", wantErr: false},
+		{name: "valid time layout", layout: "15:04:05", wantBuildErr: false, testValue: "14:30:45", wantErr: false},
+		{name: "valid custom layout", layout: "Jan 2, 2006", wantBuildErr: false, testValue: "Dec 21, 2024", wantErr: false},
 
 		// Invalid value should fail validation
-		{name: "layout mismatch", layout: "2006-01-02", wantOk: true, testValue: "21-12-2024", wantErr: true},
+		{name: "layout mismatch", layout: "2006-01-02", wantBuildErr: false, testValue: "21-12-2024", wantErr: true},
 
-		// Empty layout should return false
-		{name: "empty layout", layout: "", wantOk: false},
+		// Empty layout is a build error: a bare datetime has no layout to parse against
+		{name: "empty layout", layout: "", wantBuildErr: true},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			constraint, ok := buildDatetimeConstraint(tt.layout)
+			constraint, err := buildDatetimeConstraint(tt.layout)
 
-			if !tt.wantOk {
-				if ok {
-					t.Errorf("buildDatetimeConstraint(%q) returned ok=true, want ok=false", tt.layout)
+			if tt.wantBuildErr {
+				if err == nil {
+					t.Errorf("buildDatetimeConstraint(%q) returned nil error, want error", tt.layout)
 				}
 				return
 			}
 
-			if !ok {
-				t.Errorf("buildDatetimeConstraint(%q) returned ok=false, want ok=true", tt.layout)
+			if err != nil {
+				t.Errorf("buildDatetimeConstraint(%q) returned error %v, want nil", tt.layout, err)
 				return
 			}
 

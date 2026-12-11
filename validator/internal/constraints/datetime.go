@@ -1,9 +1,14 @@
 package constraints
 
 import (
+	"errors"
 	"fmt"
 	"time"
 )
+
+// errDatetimeLayoutRequired is returned when a datetime tag has no Go layout to parse against.
+var errDatetimeLayoutRequired = errors.New(
+	"datetime requires a Go time layout, for example datetime=2006-01-02T15:04:05Z07:00")
 
 // datetimeConstraint validates strings against a Go time layout format.
 type datetimeConstraint struct {
@@ -33,9 +38,10 @@ func (c datetimeConstraint) Validate(value any) error {
 }
 
 // buildDatetimeConstraint creates a datetime constraint from the layout value.
-func buildDatetimeConstraint(layout string) (Constraint, bool) {
+// An empty layout is an error: time.Parse needs a Go layout to check the value against.
+func buildDatetimeConstraint(layout string) (Constraint, error) {
 	if layout == "" {
-		return nil, false
+		return nil, errDatetimeLayoutRequired
 	}
-	return datetimeConstraint{layout: layout}, true
+	return datetimeConstraint{layout: layout}, nil
 }

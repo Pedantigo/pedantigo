@@ -24,6 +24,16 @@ type User struct {
 }
 ```
 
+### Invalid constraint values
+
+A constraint whose value cannot be used is an error, never a silent pass. This covers a non-numeric `min`, `max`, `gt`, `gte`, `lt`, `lte` or `len`, a zero `multiple_of`, a non-positive `max_digits`, a negative `decimal_places`, a bare `datetime`, and an empty value for `eq`, `ne`, `contains`, `startswith` and the other literal constraints.
+
+| Where the tag is read | What happens |
+|-----------------------|--------------|
+| `New[T]()` on a struct field | Panics at construction and names the field |
+| `Var(value, tag)` | Returns an error that names the tag |
+| Union variant validation | Returns an error that names the field |
+
 ## Constraint Categories
 
 ### Core Constraints

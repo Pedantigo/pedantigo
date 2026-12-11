@@ -220,6 +220,11 @@ func (v *UnionValidator[T]) validateVariant(variantValue reflect.Value, variantT
 			continue
 		}
 
+		// A constraint whose value cannot be built would be dropped, leaving the field unchecked.
+		if err := constraints.ValidateTagValues(constraintsMap); err != nil {
+			return fmt.Errorf("field %s.%s: %w", variantType.Name(), field.Name, err)
+		}
+
 		// Check required constraint
 		if _, hasRequired := constraintsMap["required"]; hasRequired {
 			if fieldValue.IsZero() {

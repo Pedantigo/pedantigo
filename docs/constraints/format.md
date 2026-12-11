@@ -786,6 +786,8 @@ type Event struct {
 
 Uses Go's [time package layouts](https://pkg.go.dev/time#pkg-constants). The reference time is `Mon Jan 2 15:04:05 MST 2006`.
 
+A bare `datetime` with no layout is an error, as described in [Invalid constraint values](../concepts/constraints.md#invalid-constraint-values).
+
 **Common layouts:**
 - `2006-01-02` — Date only (YYYY-MM-DD)
 - `2006-01-02 15:04:05` — Datetime with space

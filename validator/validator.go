@@ -157,6 +157,7 @@ func (v *Validator[T]) buildFieldConstraints(typ reflect.Type, tagName string, i
 			}
 
 			if parsedTag != nil {
+				validateTagValues(typ.Name(), field.Name, parsedTag)
 				cached.HasDive = parsedTag.DivePresent
 
 				// Check for required tag
@@ -276,6 +277,21 @@ func (v *Validator[T]) validateDiveTags(typ reflect.Type, tagName string) {
 			if fieldType.Elem().Kind() == reflect.Struct {
 				v.validateDiveTags(fieldType.Elem(), tagName)
 			}
+		}
+	}
+}
+
+// validateTagValues panics when a constraint value cannot be built, naming the field.
+// It runs at construction, like validateDiveTags, so a typo such as datetime with no
+// layout or gt=abc fails at startup instead of silently validating nothing.
+func validateTagValues(typeName, fieldName string, parsedTag *tags.ParsedTag) {
+	for _, group := range []map[string]string{
+		parsedTag.CollectionConstraints,
+		parsedTag.ElementConstraints,
+		parsedTag.KeyConstraints,
+	} {
+		if err := constraints.ValidateTagValues(group); err != nil {
+			panic(fmt.Sprintf("field %s.%s: %v", typeName, fieldName, err))
 		}
 	}
 }

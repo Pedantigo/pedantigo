@@ -394,7 +394,7 @@ type Product struct {
     Description string  `json:"description"`
     Price       float64 `json:"price" validate:"required,gt=0"`
     SKU         string  `json:"sku" validate:"required"`
-    CreatedAt   string  `json:"created_at" validate:"required,datetime"`
+    CreatedAt   string  `json:"created_at" validate:"required,datetime=2006-01-02T15:04:05Z07:00"`
 }
 
 type CreateProductResponse struct {
@@ -482,7 +482,7 @@ type User struct {
     Email     string `json:"email" validate:"required,email"`
     Username  string `json:"username" validate:"required"`
     Age       int    `json:"age" validate:"required"`
-    CreatedAt string `json:"created_at" validate:"required,datetime"`
+    CreatedAt string `json:"created_at" validate:"required,datetime=2006-01-02T15:04:05Z07:00"`
 }
 
 type APIResponse struct {

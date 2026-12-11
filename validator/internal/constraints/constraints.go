@@ -5,7 +5,9 @@ import (
 	"fmt"
 	"reflect"
 	"regexp"
+	"sort"
 	"strconv"
+	"strings"
 )
 
 // Constraint represents a validation constraint.
@@ -224,8 +226,8 @@ func BuildConstraints(constraints map[string]string, fieldType reflect.Type) []C
 
 	for name, value := range constraints {
 		// Handle OR constraints specially
-		if len(name) > 6 && name[:6] == "__or__" {
-			orExpr := name[6:] // Strip the "__or__" prefix
+		if len(name) > len(orPrefix) && strings.HasPrefix(name, orPrefix) {
+			orExpr := name[len(orPrefix):] // Strip the OR prefix
 			if c := buildOrConstraint(orExpr, fieldType); c != nil {
 				result = append(result, c)
 			}
@@ -304,6 +306,123 @@ func BuildConstraints(constraints map[string]string, fieldType reflect.Type) []C
 	}
 
 	return result
+}
+
+// ValidateTagValues runs ValidateTagValue over a parsed tag map in name order and returns the first error.
+// The order is fixed, so the same bad tag always reports the same error.
+func ValidateTagValues(constraints map[string]string) error {
+	names := make([]string, 0, len(constraints))
+	for name := range constraints {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+
+	for _, name := range names {
+		if err := ValidateTagValue(name, constraints[name]); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// ValidateTagValue reports whether the value of one constraint tag can be built.
+// BuildConstraints drops a constraint whose value its builder rejects, so the field is then
+// validated against nothing. Callers run this check first to turn that silent drop into an error.
+// A constraint whose builder never rejects a value, such as email, is accepted without checking.
+func ValidateTagValue(name, value string) error {
+	if expression, isOr := strings.CutPrefix(name, orPrefix); isOr {
+		return validateOrExpression(expression)
+	}
+	if name == CDatetime {
+		_, err := buildDatetimeConstraint(value)
+		return err
+	}
+
+	accepts, requires := tagValueCheckFor(name)
+	if accepts == nil || accepts(value) {
+		return nil
+	}
+	return fmt.Errorf("%s requires %s, got %q", name, requires, value)
+}
+
+// tagValueCheckFor returns, for a constraint whose builder can reject its tag value, a check that runs
+// that builder, and a description of the value the tag needs. It returns a nil check for any other name.
+func tagValueCheckFor(name string) (accepts func(value string) bool, requires string) {
+	const (
+		numeric     = "a numeric value"
+		nonEmpty    = "a non-empty value"
+		integerOnly = "an integer"
+	)
+
+	switch name {
+	case CMin:
+		return acceptsMinMax(buildMinConstraint), numeric
+	case CMax:
+		return acceptsMinMax(buildMaxConstraint), numeric
+	case CGt, CGte, CLt, CLte:
+		return acceptsFloat, numeric
+	case CMultipleOf:
+		return builderAccepts(buildMultipleOfConstraint), "a non-zero numeric value"
+	case CMaxDigits:
+		return builderAccepts(buildMaxDigitsConstraint), "a positive integer"
+	case CDecimalPlaces:
+		return builderAccepts(buildDecimalPlacesConstraint), "a non-negative integer"
+	case CLen:
+		return builderAccepts(buildLenConstraint), integerOnly
+	case CEq:
+		return builderAccepts(buildEqConstraint), nonEmpty
+	case CNe:
+		return builderAccepts(buildNeConstraint), nonEmpty
+	case CEqIgnoreCase:
+		return builderAccepts(buildEqIgnoreCaseConstraint), nonEmpty
+	case CNeIgnoreCase:
+		return builderAccepts(buildNeIgnoreCaseConstraint), nonEmpty
+	case CContains:
+		return builderAccepts(buildContainsConstraint), nonEmpty
+	case CExcludes:
+		return builderAccepts(buildExcludesConstraint), nonEmpty
+	case CStartswith:
+		return builderAccepts(buildStartswithConstraint), nonEmpty
+	case CEndswith:
+		return builderAccepts(buildEndswithConstraint), nonEmpty
+	case CStartsnotwith:
+		return builderAccepts(buildStartsnotwithConstraint), nonEmpty
+	case CEndsnotwith:
+		return builderAccepts(buildEndsnotwithConstraint), nonEmpty
+	case CContainsany:
+		return builderAccepts(buildContainsanyConstraint), nonEmpty
+	case CExcludesall:
+		return builderAccepts(buildExcludesallConstraint), nonEmpty
+	case CExcludesrune:
+		return builderAccepts(buildExcludesruneConstraint), nonEmpty
+	case CContainsRune:
+		return builderAccepts(buildContainsRuneConstraint), "a single valid character"
+	}
+	return nil, ""
+}
+
+// acceptsFloat reports whether value parses as a float, the check the gt, gte, lt and lte builders make.
+func acceptsFloat(value string) bool {
+	_, err := strconv.ParseFloat(value, 64)
+	return err == nil
+}
+
+// builderAccepts wraps a builder that reports success as a bool into a check on the tag value.
+func builderAccepts(build func(value string) (Constraint, bool)) func(value string) bool {
+	return func(value string) bool {
+		_, ok := build(value)
+		return ok
+	}
+}
+
+// acceptsMinMax wraps the min or max builder. Only the type decides which constraint it returns, and
+// whether the value parses does not depend on the type, so a float type stands in for the field type.
+func acceptsMinMax(build func(value string, fieldType reflect.Type) (Constraint, bool)) func(value string) bool {
+	probeType := reflect.TypeOf(float64(0))
+	return func(value string) bool {
+		_, ok := build(value, probeType)
+		return ok
+	}
 }
 
 // appendCoreConstraint appends core validation constraints if name matches.
@@ -658,7 +777,8 @@ func appendMiscConstraint(result []Constraint, name, value string) []Constraint 
 	case CUlid:
 		return append(result, ulidConstraint{})
 	case CDatetime:
-		if c, ok := buildDatetimeConstraint(value); ok {
+		// A bad layout is rejected when the validator is built (ValidateTagValue), so the error is not needed here.
+		if c, err := buildDatetimeConstraint(value); err == nil {
 			return append(result, c)
 		}
 	case CTimezone:
